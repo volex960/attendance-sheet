@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كشف حضور — VIZORA</title>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#1a2130;--muted:#606b7d;--accent:#2b4a8b;--line:#e3e7ef;--bad:#b0402a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:1.45rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:4px}
+input,textarea,button{font:inherit}
+input,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 15px;background:var(--accent);color:#fff;font-weight:600}
+button.mini{padding:4px 9px;font-size:.82rem;background:#eef1f8;color:var(--accent)}
+button.danger{background:#fbeae6;color:var(--bad)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-size:.93rem}
+th{color:var(--muted);font-size:.82rem}
+.notice{background:#eef1f8;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.92rem}
+.pct{font-weight:700}
+.pct.low{color:var(--bad)}
+.empty{color:var(--muted)}
+a.btn{display:inline-block;text-decoration:none;background:#eef1f8;color:var(--accent);border-radius:9px;padding:9px 14px;font-size:.9rem;font-weight:600}
+.chk{display:flex;align-items:center;gap:6px;font-size:.9rem}
+.chk input{width:auto}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body><div style="background:#fff7e6;border:1px solid #f0d9a8;color:#7a5310;border-radius:10px;padding:10px 14px;font-size:.9rem;margin:12px 0">دي معاينة ثابتة للواجهة ببيانات تجريبية. النسخة اللي بتشتغل فعلاً بـPHP في المستودع — شغّلها من Codespaces في خطوة واحدة (التفاصيل في README).</div>
+<div class="wrap">
+  <h1>كشف حضور</h1>
+  <p class="sub">سجّل حضور الطلاب يوم بيوم، وشوف نسبة الحضور الشهرية لكل طالب، ونزّل كشف CSV.</p>
+
+  <div class="notice">تم تسجيل حضور يوم 2026-12-11.</div>  
+  <div class="grid2">
+    <div class="card">
+      <form method="post">
+        <input type="hidden" name="action" value="add">
+        <label for="names">أسماء الطلاب (اسم في كل سطر)</label>
+        <textarea id="names" name="names" placeholder="أحمد محمد&#10;سارة علي&#10;محمود حسن"></textarea>
+        <div style="margin-top:10px"><button type="submit">إضافة الأسماء</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <form method="post">
+        <input type="hidden" name="action" value="mark">
+        <label for="date">تاريخ اليوم الدراسي</label>
+        <input id="date" name="date" type="date" value="2026-12-11">
+        <div style="margin-top:10px"><button type="submit">تسجيل الحضور</button></div>
+        <p class="empty" style="font-size:.85rem">حدد الطلاب الحاضرين تحت، والباقي يتسجل غياب.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+          <form method="post">
+        <input type="hidden" name="action" value="mark">
+        <input type="hidden" name="date" value="2026-12-11">
+        <table>
+          <thead><tr><th>الطالب</th><th>حاضر في 2026-12-11</th><th>حضور الشهر</th><th>غياب</th><th>النسبة</th><th></th></tr></thead>
+          <tbody>
+                      <tr>
+              <td>أحمد محمد</td>
+              <td><label class="chk"><input type="checkbox" name="present[]" value="s10796" > حاضر</label></td>
+              <td>0</td>
+              <td>1</td>
+              <td class="pct low">0%</td>
+              <td>
+                <button class="mini danger" type="submit" form="rm-s10796">حذف</button>
+              </td>
+            </tr>
+                      <tr>
+              <td>سارة علي</td>
+              <td><label class="chk"><input type="checkbox" name="present[]" value="s20796" > حاضر</label></td>
+              <td>0</td>
+              <td>1</td>
+              <td class="pct low">0%</td>
+              <td>
+                <button class="mini danger" type="submit" form="rm-s20796">حذف</button>
+              </td>
+            </tr>
+                    </tbody>
+        </table>
+        <div style="margin-top:12px"><button type="submit">حفظ حضور 2026-12-11</button></div>
+      </form>
+              <form id="rm-s10796" method="post" style="display:none">
+          <input type="hidden" name="action" value="remove">
+          <input type="hidden" name="id" value="s10796">
+        </form>
+              <form id="rm-s20796" method="post" style="display:none">
+          <input type="hidden" name="action" value="remove">
+          <input type="hidden" name="id" value="s20796">
+        </form>
+            <p style="margin-top:14px"><a class="btn" href="?date=2026-12-11&amp;export=csv">تنزيل كشف الشهر CSV</a></p>
+      </div>
+  <div data-slot="bottom" hidden></div>
+</div>
+</body>
+</html>
