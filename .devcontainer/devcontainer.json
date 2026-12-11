@@ -1,0 +1,10 @@
+{
+  "name": "PHP 8.3 (VIZORA)",
+  "image": "mcr.microsoft.com/devcontainers/php:1-8.3-bookworm",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "PHP dev server", "onAutoForward": "openPreview" }
+  },
+  "postCreateCommand": "php -v && mkdir -p data && chmod 775 data",
+  "postAttachCommand": "php -S 0.0.0.0:8000"
+}
